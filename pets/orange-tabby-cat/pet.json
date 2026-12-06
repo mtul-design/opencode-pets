@@ -1,0 +1,7 @@
+{
+  "id": "orange-tabby-cat",
+  "displayName": "橘猫",
+  "description": "一只端庄坐姿的橘色虎斑猫，眼神温柔。抠图自真实照片，配合程序化变换生成的 9 状态动画。",
+  "spritesheetPath": "spritesheet.webp",
+  "kind": "animal"
+}

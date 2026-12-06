@@ -1,0 +1,41 @@
+{
+  "enabled": true,
+  "showCount": true,
+  "theme": "dark",
+  "lang": "ru",
+  "avatar": "",
+  "phrases": {
+    "start": [
+      "Погнали."
+    ],
+    "thinking": [
+      "Думаю…",
+      "Ещё немного…"
+    ],
+    "tool": [
+      "{action}",
+      "{action} — погнали",
+      "Читаю {file}",
+      "Смотрю {file}",
+      "Вызываю {tool}",
+      "{tool} в работе",
+      "Запускаю {cmd}",
+      "Команда: {cmd}",
+      "Ищу {pattern}",
+      "Поиск: {pattern}",
+      "Работаю в {project}",
+      "Проект: {project}"
+    ],
+    "done": [
+      "Готово.",
+      "Сделано.",
+      "Агентов в работе: {count}",
+      "Ещё заняты: {count}"
+    ],
+    "error": [
+      "Ошибка: {error}",
+      "Сбой в {tool}: {error}",
+      "Не вышло: {error}"
+    ]
+  }
+}

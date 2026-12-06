@@ -1,0 +1,6 @@
+candidates/
+manifest.json
+*.zip
+*.log
+Thumbs.db
+desktop.ini

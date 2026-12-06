@@ -1,0 +1,7 @@
+{
+  "id": "claude-code-crab",
+  "displayName": "Claude Code Crab",
+  "description": "A minimal coral block crab with two black vertical rectangular eyes, short horizontal side claws, and four short rectangular legs.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp"
+}
