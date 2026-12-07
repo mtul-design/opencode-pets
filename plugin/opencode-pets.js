@@ -219,6 +219,8 @@ function createPetdex({ cwd }) {
   const lastDone = new Map();
   const project = cwd ? basename(cwd) : "OpenCode";
   let lastCleanup = 0;
+  let lastStatus = "";
+  let lastSendAt = 0;
 
   // Petdex v0.10 renders every session as its own card and does not offset the
   // text per card, so two cards overlap. Keep exactly one card: ours.
@@ -251,6 +253,8 @@ function createPetdex({ cwd }) {
       { session_id: SESSION_ID, agent: "opencode", status, summary },
       token
     );
+    lastStatus = status;
+    lastSendAt = Date.now();
   }
 
   function phrase(event, vars) {
@@ -320,6 +324,15 @@ function createPetdex({ cwd }) {
     }
   }
 
+  // Safety net: if an idle event was missed, do not let the card say "running" forever.
+  const watchdog = setInterval(() => {
+    if (lastStatus !== "running") return;
+    if (busy.size > 0) return;
+    if (Date.now() - lastSendAt < 120000) return;
+    void done("watchdog");
+  }, 15000);
+  watchdog.unref?.();
+
   return { start, tool, done, failed, stop, forget };
 }
 
@@ -350,30 +363,11 @@ async function setup(ctx) {
     petdex.tool("after", event.tool, event.input, event.sessionID)
   );
 
-  const sessionDirectories = new Map();
-  async function ownsSession(event, sessionID) {
-    if (!directory) return true;
-    const eventDirectory = event?.location?.directory;
-    if (eventDirectory) return eventDirectory === directory;
-    if (!sessionDirectories.has(sessionID)) {
-      try {
-        const session = await ctx.session.get({ sessionID });
-        const sessionDirectory = session?.location?.directory;
-        if (sessionDirectory) sessionDirectories.set(sessionID, sessionDirectory);
-      } catch {
-        // Unknown owner: keep the event rather than drop it.
-      }
-    }
-    const owner = sessionDirectories.get(sessionID);
-    return !owner || owner === directory;
-  }
-
   const controller = new AbortController();
   void (async () => {
     for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
       const sessionId = eventSessionId(event);
       if (!sessionId) continue;
-      if (!(await ownsSession(event, sessionId))) continue;
       if (event.type === "session.idle" || event.type === "session.execution.succeeded") {
         await petdex.done(sessionId);
       } else if (event.type === "session.execution.failed") {
